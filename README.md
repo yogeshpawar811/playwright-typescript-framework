@@ -2,11 +2,13 @@
 
 Synthetic banking payment application and layered UI/API automation portfolio. No client code or real financial data.
 
+[![Quality gates](https://github.com/yogeshpawar811/playwright-typescript-framework/actions/workflows/regression.yml/badge.svg)](https://github.com/yogeshpawar811/playwright-typescript-framework/actions/workflows/regression.yml)
+
 ## Quick start
 Requires Node.js 22.
 ```sh
 npm install
-npx playwright install chromium
+npx playwright install chromium firefox webkit
 npm run typecheck
 npm test
 npm run report
@@ -25,12 +27,14 @@ flowchart TD
  Client --> Demo
  Runner --> Reports[HTML and Allure results]
 ```
-Fixtures inject reusable page objects and API clients. Nine tests cover creation, retrieval, invalid amounts, duplicate replay, conflicting requests, missing records and UI feedback.
+Fixtures inject reusable page objects and API clients. 16 planned executions (10 API and 6 browser) cover creation, retrieval, invalid amounts, duplicate replay, conflicting requests, missing records and UI feedback.
 
 ## Reporting
 HTML reports via npm run report. Raw Allure results in allure-results; Allure HTML generation requires a compatible CLI. CI uploads diagnostics even on failure.
 
 ## Limitations
-Portfolio demonstration, not a production banking system. No authentication, persistence, real payment rails or ledger. Generate and commit a lockfile before switching CI to npm ci. Execution status must be verified in Actions.
+Portfolio demonstration, not a production banking system. Demo cookie authentication and Ajv response schema validation are included. No production authorization, persistence, real payment rails or ledger. CI exports the generated lockfile as an artifact until it is committed. Execution status must be verified in Actions.
 
 [Interview preparation](docs/INTERVIEW.md).
+
+[Showcase details](docs/SHOWCASE.md).
