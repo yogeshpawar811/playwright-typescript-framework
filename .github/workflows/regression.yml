@@ -15,12 +15,13 @@ jobs:
         with:
           node-version: '22'
       - run: |
-          if [ -f package-lock.json ]; then npm ci; else npm install; fi
+          npm install --package-lock-only --ignore-scripts
+          npm ci
       - uses: actions/upload-artifact@v5
         with:
           name: dependency-lockfile
           path: package-lock.json
-      - run: npm audit --audit-level=high
+      - run: npm audit --audit-level=moderate
       - run: npm run typecheck
       - run: npx playwright install --with-deps chromium firefox webkit
       - run: npm test
